@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is the absent constant term. Index one belongs to the series and lies outside the parity claim.",
+      "clause": "integral-series",
+      "conclusion": "This clause identifies the coefficient sequence and its ring for the odd-index evenness conclusion.",
+      "definitions": "The coefficient of the degree-m monomial x^m is the integer a(m). The coefficient map in the target extracts that same integer.",
+      "dependencies": "This clause uses the integer coefficient ring and ordinary formal power series, with coefficient extraction and no analytic convergence condition.",
+      "hypotheses": "The source starts its series at m = 1. The target records this as constantCoeff A = 0 before its generating equation.",
+      "nonvacuity": "OEIS gives the integer recurrence, and the fixed declaration constructs a series with recCoeff 0 = 0 and the required equation.",
+      "quantifiers": "Lean ranges over integer formal series, conditional on the normalization and equation that select the series in the entry.",
+      "scope_and_credit": "Hanna specifies the series at OFFSET and FORMULA. TrureTuring supplies the independent Lean construction and parity result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit 1−X has constant coefficient one, and the substituted series X/(1−X) has constant coefficient zero.",
+      "clause": "nested-square-equation",
+      "conclusion": "The replacement input is X/(1−X). The outer exponent two applies to the entire substituted series before the linear term X is added.",
+      "definitions": "The series mk 1 has all coefficients equal to one. Multiplication by X gives X/(1−X), the zero-constant substitution input.",
+      "dependencies": "The target uses Mathlib formal substitution, X, the all-ones series and integer power series operations. The zero-constant input makes substitution admissible.",
+      "hypotheses": "FORMULA (1) imposes the exact displayed identity on A with its source normalization. FORMULA (8) describes the same series by nested squares.",
+      "nonvacuity": "The entry supplies a recurrence and an example expansion. The fixed upstream existence component constructs a solution from that recurrence.",
+      "quantifiers": "For every eligible integer series, the equation is imposed as a hypothesis on that same series A.",
+      "scope_and_credit": "Hanna records this identity in FORMULA (1) and its nested form in (8). The fixed theorem uses that equation through IsNestedSquareGF.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source has a(1) = 1 and a(3) = 4. The bound excludes index one and includes index three.",
+      "clause": "recurrence-and-start",
+      "conclusion": "The source recurrence selects the coefficient sequence. The first parity test occurs at index three because n = 2 is the least admissible parameter.",
+      "definitions": "The source recurrence takes the shifted self-convolution of the binomial transform, giving the coefficients of the normalized equation.",
+      "dependencies": "In degree d greater than one the square involves only earlier coefficients, as the substituted series has zero constant term. The entry records the corresponding binomial transform recurrence.",
+      "hypotheses": "Zero constant coefficient and the functional equation imply the displayed linear coefficient a(1) = 1, so the target needs no separate linear-coefficient hypothesis.",
+      "nonvacuity": "The recurrence at OEIS FORMULA supplies an integer sequence and the fixed construction satisfies the equation with zero constant coefficient.",
+      "quantifiers": "The recurrence starts at index one and determines each subsequent coefficient. The parity parameter ranges over natural n greater than one.",
+      "scope_and_credit": "The recurrence and example are Hanna’s defining data. TrureTuring gives the existence witness used to check that the frozen hypotheses are inhabited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition admits n = 2, giving index three. It excludes n = 1, which would give the odd linear coefficient one.",
+      "clause": "odd-index-evenness",
+      "conclusion": "The frozen proposition takes the affirmative direction of Hanna’s question, asserting that each stated odd-index coefficient is even.",
+      "definitions": "The integer coefficient at natural index 2 * n - 1 is even exactly when it is the sum of two equal integers.",
+      "dependencies": "The target uses natural indexing and integer Even. The fixed theorem’s second conjunct states exactly the parity conclusion with the same equation and bound.",
+      "hypotheses": "The same normalized series A satisfies the displayed equation. The natural index parameter n is subject to 1 < n.",
+      "nonvacuity": "The normalized solution is inhabited by the recurrence construction and the index constraint admits n = 2 and all larger natural numbers.",
+      "quantifiers": "For every natural number n strictly greater than one the coefficient is tested, with no finite cutoff.",
+      "scope_and_credit": "Hanna proposed the parity pattern in A392210 COMMENTS. TrureTuring proves it for every integer solution of the functional equation at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12e33ff4ae3ac7ab2eac5634e44142637013ec73dc086fd21ea42636bc5f8f81",
+  "repository": "lean4human/L4H-20261210-121217-4301-HannaA392210NestedSquareOddIndexParity",
+  "reviewer_operation": "site-review-A49Hft6-lilFgE4LWKy-AiPgR1Vif_tQRLrOsKYXcMw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and definitions cover the sole question in A392210 COMMENTS. OFFSET and FORMULA (1), (8) and the recurrence fix the integral ordinary series and its initial coefficient. The conjecture concerns every natural n with n greater than one and asserts evenness at degree 2n−1. The verified source-to-target mapping includes the normalization, generating equation, strict lower bound and affirmative parity direction. The neighboring COMMENT, related formula identities, examples and cross-references supply context and pose no independent question in the supplied entry. Hanna receives credit for the conjecture and the fixed TrureTuring theorem is cited as the prior formal solution.",
+  "source_digest": "e1b76cc2223e234156857b873757b664a16fa799a84525d89afc1e81f61f7eb3",
+  "target_id": "proposition"
+}

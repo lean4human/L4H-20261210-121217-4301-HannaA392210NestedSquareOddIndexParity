@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The ordinary generating function is $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb{Z}[[x]]$, with zero constant coefficient.",
+      "id": "integral-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x+\\left(A\\left(\\frac{x}{1-x}\\right)\\right)^2.$$",
+      "id": "nested-square-equation",
+      "lean_fragment": "A = X + (A.subst (X * mk 1)) ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry’s coefficient recurrence determines the series from $a(1)=1$. The conjecture starts at index $3$.",
+      "id": "recurrence-and-start",
+      "lean_fragment": "constantCoeff A = 0 →\n    A = X + (A.subst (X * mk 1)) ^ 2 →\n    ∀ n : ℕ, 1 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a(2n-1)$ even for every natural number $n>1$?",
+      "id": "odd-index-evenness",
+      "lean_fragment": "∀ n : ℕ, 1 < n → Even (coeff (2 * n - 1) A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-90f5242da573e284c98e251829e75dda7cd408ef",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the integer formal-series equation and the evenness of each odd-index coefficient from index three onward.",
+      "credit": "Paul D. Hanna proposed the parity pattern in OEIS A392210. The fixed TrureTuring declaration supplies the prior formal proof.",
+      "motivation": "The entry asks whether the odd-degree part of its nested-square generating series reduces to its linear term modulo two.",
+      "statement": "Let $a(m)$ be the coefficient of $x^m$ in the nested-square generating function of OEIS A392210. Is $a(2n-1)$ even for every natural number $n>1$?",
+      "title": "Hanna’s odd-index parity conjecture for the nested-square series (OEIS A392210)"
+    },
+    "zh": {
+      "contribution": "Lean 目标记录整数形式幂级数的生成方程，并要求从下标三起每个奇数下标的系数都是偶数。",
+      "credit": "Paul D. Hanna 在 OEIS A392210 提出奇偶性猜想，固定版本的 TrureTuring 声明给出已有形式化证明。",
+      "motivation": "Hanna 的猜想问嵌套平方生成函数的奇次项部分模二是否只留下线性项。",
+      "statement": "设 $a(m)$ 为 OEIS A392210 的嵌套平方生成函数中 $x^m$ 的系数。对每个自然数 $n>1$，$a(2n-1)$ 都是偶数吗？",
+      "title": "Hanna 关于嵌套平方生成函数奇数下标系数的奇偶性猜想（OEIS A392210）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121217-4301-HannaA392210NestedSquareOddIndexParity",
+  "review_scope": {
+    "boundary_cases": "The normalization starts the series at degree one. The parity test begins at degree three because n = 2 is allowed and n = 1 is excluded.",
+    "correspondence": {
+      "conclusion": "Even (coeff (2 * n - 1) A) asserts that the coefficient at each admitted odd index is even, which is the affirmative statement in COMMENTS.",
+      "correspondence": "The normalization and equation specify the OEIS series by its coefficient recurrence. The universal conditional over A captures the parity assertion for that series, and the fixed theorem proves the needed conditional.",
+      "definitions": "The integral ordinary generating series begins in degree one. Lean uses PowerSeries ℤ, takes its coefficients with coeff, and represents x/(1−x) by X * mk 1.",
+      "hypotheses": "The series has constant coefficient zero and satisfies the equation in FORMULA (1). The parity parameter is a natural number strictly greater than one.",
+      "reviewer": "site-review-A49Hft6-lilFgE4LWKy-AiPgR1Vif_tQRLrOsKYXcMw",
+      "scope": "The target covers the single parity conjecture in COMMENTS at every odd index from three onward. The other COMMENTS assertion and the listed identities and tables are descriptive entries.",
+      "source_statement": "A392210 COMMENTS states “It appears that a(2*n-1) is even for n > 1.” FORMULA (1) identifies the series and (8) supplies its nested-square description."
+    },
+    "dependencies": "Mathlib provides PowerSeries, substitution and the geometric all-ones series. The later proof citation uses the second conjunct of NestedSquareOddEven.result.",
+    "domains": "A is an integer formal power series and n is a natural number. Its extracted coefficient is an integer to which Even applies.",
+    "nonvacuity": "The entry’s recurrence provides the normalized integer series, and the fixed upstream existential construction uses that recurrence with zero constant coefficient.",
+    "preparer": "site-publication-90f5242da573e284c98e251829e75dda7cd408ef",
+    "reviewer": "site-review-A49Hft6-lilFgE4LWKy-AiPgR1Vif_tQRLrOsKYXcMw",
+    "source_sha256": "e1b76cc2223e234156857b873757b664a16fa799a84525d89afc1e81f61f7eb3",
+    "target_digest": "1bfd7d3d258781a2844c0fcb5ab05039b6a95fa1776338139b5b0282fc654c69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A392210, COMMENTS, “It appears that a(2*n-1) is even for n > 1.” FORMULA (1) and (8) identify the generating function. OFFSET sets the first index to 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in the OEIS entry. The fixed TrureTuring theorem proves it for every integer formal power series satisfying the equation, including the normalized OEIS series.",
+    "revision": "90f5242da573e284c98e251829e75dda7cd408ef",
+    "sha256": "e1b76cc2223e234156857b873757b664a16fa799a84525d89afc1e81f61f7eb3"
+  },
+  "source_digest": "e1b76cc2223e234156857b873757b664a16fa799a84525d89afc1e81f61f7eb3",
+  "sources": {
+    "README.md": {
+      "sha256": "e1b76cc2223e234156857b873757b664a16fa799a84525d89afc1e81f61f7eb3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\nimport Mathlib.RingTheory.PowerSeries.WellKnown\n\nopen PowerSeries\n\n/-- Odd-index parity for the normalized nested-square series of OEIS A392210. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    A = X + (A.subst (X * mk 1)) ^ 2 →\n    ∀ n : ℕ, 1 < n → Even (coeff (2 * n - 1) A)\n",
+    "state": "preparing",
+    "target_digest": "1bfd7d3d258781a2844c0fcb5ab05039b6a95fa1776338139b5b0282fc654c69"
+  },
+  "target_id": "proposition"
+}

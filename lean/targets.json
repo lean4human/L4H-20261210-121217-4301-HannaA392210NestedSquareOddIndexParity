@@ -24,6 +24,30 @@
           "value": "该猜想刻画了生成函数的奇次项部分模二的结果，恰好只剩 $x$。"
         }
       },
+      "review": {
+        "boundary_cases": "The normalization starts the series at degree one. The parity test begins at degree three because n = 2 is allowed and n = 1 is excluded.",
+        "correspondence": {
+          "conclusion": "Even (coeff (2 * n - 1) A) asserts that the coefficient at each admitted odd index is even, which is the affirmative statement in COMMENTS.",
+          "correspondence": "The normalization and equation specify the OEIS series by its coefficient recurrence. The universal conditional over A captures the parity assertion for that series, and the fixed theorem proves the needed conditional.",
+          "definitions": "The integral ordinary generating series begins in degree one. Lean uses PowerSeries ℤ, takes its coefficients with coeff, and represents x/(1−x) by X * mk 1.",
+          "hypotheses": "The series has constant coefficient zero and satisfies the equation in FORMULA (1). The parity parameter is a natural number strictly greater than one.",
+          "reviewer": "site-review-A49Hft6-lilFgE4LWKy-AiPgR1Vif_tQRLrOsKYXcMw",
+          "scope": "The target covers the single parity conjecture in COMMENTS at every odd index from three onward. The other COMMENTS assertion and the listed identities and tables are descriptive entries.",
+          "source_statement": "A392210 COMMENTS states “It appears that a(2*n-1) is even for n > 1.” FORMULA (1) identifies the series and (8) supplies its nested-square description."
+        },
+        "dependencies": "Mathlib provides PowerSeries, substitution and the geometric all-ones series. The later proof citation uses the second conjunct of NestedSquareOddEven.result.",
+        "domains": "A is an integer formal power series and n is a natural number. Its extracted coefficient is an integer to which Even applies.",
+        "evidence": {
+          "audit_sha256": "34296384e967aa80922e3d4ce0c6a084526e34d30287a79e25c4eb940c65c5f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12e33ff4ae3ac7ab2eac5634e44142637013ec73dc086fd21ea42636bc5f8f81"
+        },
+        "nonvacuity": "The entry’s recurrence provides the normalized integer series, and the fixed upstream existential construction uses that recurrence with zero constant coefficient.",
+        "preparer": "site-publication-90f5242da573e284c98e251829e75dda7cd408ef",
+        "reviewer": "site-review-A49Hft6-lilFgE4LWKy-AiPgR1Vif_tQRLrOsKYXcMw",
+        "source_sha256": "e1b76cc2223e234156857b873757b664a16fa799a84525d89afc1e81f61f7eb3",
+        "target_digest": "1bfd7d3d258781a2844c0fcb5ab05039b6a95fa1776338139b5b0282fc654c69"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "90f5242da573e284c98e251829e75dda7cd408ef",
         "sha256": "e1b76cc2223e234156857b873757b664a16fa799a84525d89afc1e81f61f7eb3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bfd7d3d258781a2844c0fcb5ab05039b6a95fa1776338139b5b0282fc654c69"
     }
   }
